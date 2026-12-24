@@ -1,38 +1,43 @@
-# Smart City AQI Network
+# Sensor network check-up
 
-IoT and data platform concept for a city-wide Air Quality Index sensor network.
+Load readings from a city’s sensors and find the ones that are silent, stuck or wrong.
 
-## Overview
-Design and architecture for deploying low-cost sensors across a city (e.g., Hyderabad or Ongole) to create a dense, real-time AQI monitoring grid. Includes data ingestion, storage, and visualization layers.
+**Open it: https://chan424.github.io/smart-city-aqi-network/**
 
-## Architecture
-- **Edge**: ESP32 / Raspberry Pi sensor nodes (PM2.5, PM10, temp, humidity, gases)
-- **Communication**: WiFi / LoRa / MQTT
-- **Backend**: Cloud or local server for data aggregation
-- **Storage**: Time-series database (InfluxDB) or PostgreSQL
-- **Frontend**: Dashboard for city-wide view and alerts
+It is a static page. There is nothing to install, no account and no key, and files you choose are read on your device and never uploaded.
 
-## Features
-- Scalable sensor registration
-- Real-time data streaming
-- Spatial interpolation of AQI
-- Threshold-based alerts
-- Historical data API
-- Citizen science contribution support
+## How it works
 
-## Tech Stack
-- IoT: Arduino/ESP32, MQTT
-- Backend: Python (FastAPI) or Node.js
-- Database: InfluxDB / TimescaleDB
-- Visualization: Grafana or custom web dashboard
+Compares every sensor with itself and with the network median.
 
-## Getting Started
-Review the architecture diagrams and sample firmware sketches (to be added). Deploy a single node prototype first.
+Air quality comes from the Copernicus Atmosphere Monitoring Service (CAMS) global model and weather from ERA5 and forecast models, both through [Open-Meteo](https://open-meteo.com/) under CC BY 4.0. These are model values averaged over about 45 km, not monitor readings. For official bulletins use [CPCB](https://airquality.cpcb.gov.in/).
 
-## Applications
-- Smart city initiatives
-- Research-grade local monitoring
-- Public health early warning
+## Run it yourself
 
-## License
-MIT
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Any static file server works.
+
+## Tests
+
+```sh
+node --test tests/
+```
+
+Node 22 or newer, no packages to install. The same tests run on every push.
+
+## Where things are
+
+| File | What it holds |
+| --- | --- |
+| `app.js` | This page |
+| `core/` | AQI formula, statistics, charts and styles shared with the sister projects |
+| `tests/` | Tests for the formulas and models |
+
+`core/` is generated from [chan424.github.io](https://github.com/chan424/chan424.github.io). Change it there, so every project gets the fix.
+
+## Licence
+
+Code: [MIT](LICENSE). Data: CC BY 4.0, credit Open-Meteo and CAMS.
